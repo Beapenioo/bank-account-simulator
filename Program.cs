@@ -74,5 +74,27 @@ public class Program
             Console.WriteLine(e.Message);
         }
         Console.WriteLine(account);
+
+        Dictionary<int, BankAccount> accounts = new Dictionary<int, BankAccount>();
+
+        BankAccount account2 = new BankAccount("John", 101, 12500.25);
+
+        accounts.Add(account.AccountNo, account);
+        accounts.Add(account2.AccountNo, account2);
+
+        Console.WriteLine("Enter account number:");
+        int anum = Convert.ToInt32(Console.ReadLine());
+
+        if (accounts.ContainsKey(anum))
+        {
+            BankAccount acc = accounts[anum];
+            acc.Deposit(500);
+            Console.WriteLine(acc);
+        }
+        else
+        {
+            Console.WriteLine("Not found");
+        }
+
     }
 }
