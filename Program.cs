@@ -17,3 +17,11 @@
     }
 }
 
+public class Program { 
+public static void Main()
+{
+    BankAccount account = new BankAccount("Ali", 100, 14500.50);
+    Console.WriteLine(account);
+
+}
+}
