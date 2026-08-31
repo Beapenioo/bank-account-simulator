@@ -46,6 +46,117 @@ public class Program
 {
     public static void Main()
     {
+        bool booling = true;
+        int result = 0;
+
+        Dictionary<int, BankAccount> accounts = new Dictionary<int, BankAccount>();
+
+        while (booling)
+        {
+            Console.WriteLine("---Bank Operations---");
+            Console.WriteLine("1- Open new account");
+            Console.WriteLine("2- Deposit");
+            Console.WriteLine("3- Withdraw");
+            Console.WriteLine("4- Searching balance");
+            Console.WriteLine("5- List all accounts");
+            Console.WriteLine("6- Exit");
+
+            Console.WriteLine("Please enter operation:");
+            string? selection = Console.ReadLine();
+            if (int.TryParse(selection, out result))
+            {
+                Console.WriteLine("Your selection is: " + result);
+                break;
+            }
+            else
+            {
+                Console.WriteLine("Please enter correct selection!");
+                continue;
+            }
+
+        }
+
+        switch (result)
+        {
+            case 1:
+                int accountNo = 0;
+                double balance = 0;
+                string? name;
+
+                Console.WriteLine("Enter your name:");
+                while (true)
+                {
+                    name = Console.ReadLine();
+                    if (string.IsNullOrEmpty(name))
+                    {
+                        continue;
+                    }
+                    break;
+                }
+
+                Console.WriteLine("Enter account number:");
+                while (true)
+                {
+                    string? an = Console.ReadLine();
+                    if (int.TryParse(an, out accountNo)) { break; }
+                    else { Console.WriteLine("Please enter valid account number."); continue; }
+                }
+
+                Console.WriteLine("Enter Balance:");
+                while (true)
+                {
+                    string? bl = Console.ReadLine();
+                    if (double.TryParse(bl, out balance)) { break; }
+                    else { Console.WriteLine("Please enter valid balance."); continue; }
+                }
+
+                BankAccount account = new BankAccount(name, accountNo, balance);
+                accounts.Add(accountNo, account);
+                break;
+
+
+            case 2:
+                int accnum;
+                double depositVal;
+                Console.WriteLine("Enter your account number:");
+                while (true)
+                {
+                    string? a = Console.ReadLine();
+                    if (int.TryParse(a, out accnum)) { break; }
+                    else { continue; }
+                }
+
+                if (accounts.ContainsKey(accnum))
+                {
+                    Console.WriteLine("Enter deposit value:");
+                    while (true)
+                    {
+                        depositVal = AutoDoubleConvert(Console.ReadLine());
+                        if (depositVal != -1) break;
+                        else
+                        {
+                            Console.WriteLine("Please enter valid value.");
+                            continue;
+                        }
+                    }
+                    accounts[accnum].Deposit(depositVal);
+                }
+                else
+                {
+                    Console.WriteLine("Account has not been found.");
+                }
+                break;
+
+            default:
+                break;
+
+        }
+
+
+
+
+
+        /*
         BankAccount account = new BankAccount("Ali", 100, 14500.50);
         Console.WriteLine(account);
 
@@ -95,6 +206,25 @@ public class Program
         {
             Console.WriteLine("Not found");
         }
+        */
 
+    }
+
+    static int AutoIntConvert(string? s)
+    {
+        if (int.TryParse(s, out int result))
+        {
+            return result;
+        }
+        else return -1;
+    }
+
+    static double AutoDoubleConvert(string? s)
+    {
+        if (double.TryParse(s, out double result))
+        {
+            return result;
+        }
+        else return -1;
     }
 }
