@@ -168,14 +168,24 @@ public class Program
                         while (true)
                         {
                             withdrawVal = AutoDoubleConvert(Console.ReadLine());
-                            if (withdrawVal != -1) break;
-                            else
+                            if (withdrawVal == -1 || withdrawVal < 0)
                             {
                                 Console.WriteLine("Please enter valid value.");
                                 continue;
                             }
+                            else
+                            {
+                                if (accounts[accnum2].Balance > withdrawVal)
+                                {
+                                    accounts[accnum2].Withdraw(withdrawVal);
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Balance is smaller than withdraw value");
+                                }
+                                break;
+                            }
                         }
-                        accounts[accnum2].Withdraw(withdrawVal);
                     }
                     else
                     {
